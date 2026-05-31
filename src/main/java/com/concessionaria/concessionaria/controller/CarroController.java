@@ -35,7 +35,7 @@ public class CarroController {
     }
 
     //GET SOFT DELETES
-    @GetMapping("/Archive")
+    @GetMapping("/arquivo")
     public List<Carro> listarArquivos(){
         return carroService.listarDeletados();
     }
