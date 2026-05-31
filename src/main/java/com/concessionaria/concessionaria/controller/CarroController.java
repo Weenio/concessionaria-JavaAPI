@@ -50,7 +50,7 @@ public class CarroController {
 
     //FILTRO: Ano
     @GetMapping("ano/{ano}")
-    public List<Carro> filtrarPorAno(@PathVariable Year ano){
+    public List<Carro> filtrarPorAno(@PathVariable int ano){
         return carroService.filtrarPorAno(ano);
     }
 
@@ -65,8 +65,8 @@ public class CarroController {
     //o max
     @GetMapping("/preco")
     public List<Carro> filtrarPorPreco(
-            @PathVariable(required = false) BigDecimal min,
-            @PathVariable(required = false) BigDecimal max){
+            @RequestParam(required = false) BigDecimal min,
+            @RequestParam(required = false) BigDecimal max){
 
         return carroService.filtrarPorPreco(min, max);
     }
@@ -76,8 +76,8 @@ public class CarroController {
     //max
     @GetMapping("/km")
     public List<Carro> filtrarPorKm(
-            @PathVariable(required = false) BigDecimal min,
-            @PathVariable(required = false) BigDecimal max){
+            @RequestParam(required = false) BigDecimal min,
+            @RequestParam(required = false) BigDecimal max){
 
         return carroService.filtrarPorKm(min, max);
     }
@@ -103,7 +103,7 @@ public class CarroController {
     }
 
     //Revert do soft delete
-    @PatchMapping("/Archive/{id}")
+    @PatchMapping("/reverter/{id}")
     public Carro reverterDeletar(@PathVariable int id){
         return carroService.revertDelete(id);
     }

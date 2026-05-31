@@ -17,7 +17,7 @@ public class Carro {
     private Integer pk_carro;
 
     @Column(name = "ano_fabri")
-    private Year anoFabri;
+    private Integer anoFabri;
 
     private String cor;
     private BigDecimal preco;

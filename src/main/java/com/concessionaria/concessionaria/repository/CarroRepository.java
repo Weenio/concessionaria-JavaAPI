@@ -10,13 +10,12 @@ import java.time.Year;
 import java.util.List;
 
 public interface CarroRepository extends JpaRepository<Carro, Integer> {
-    List<Carro> findByDeletadoFalse();
+    List<Carro> findByDeletadoTrue();
 
     /*  == Filtros ==   */
-
     //FILTRO: Ano
     List<Carro> findByAnoFabriAndDeletadoFalseAndDisponibilidade_NomeNot(
-            Year ano,
+            Integer ano,
             String disponibilidade
     );
 

@@ -43,13 +43,13 @@ public class CarroService {
 
     //Get deleted
     public List<Carro> listarDeletados(){
-        return carroRepository.findByDeletadoFalse();
+        return carroRepository.findByDeletadoTrue();
     }
 
         /*  == Filtros ==   */
 
     //FILTRO: Ano
-    public List<Carro> filtrarPorAno(Year ano){
+    public List<Carro> filtrarPorAno(Integer ano){
         return carroRepository
                 .findByAnoFabriAndDeletadoFalseAndDisponibilidade_NomeNot(
                         ano,
